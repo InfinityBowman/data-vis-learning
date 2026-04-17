@@ -1,14 +1,13 @@
-import { StrictMode } from "react"
-import { createRoot } from "react-dom/client"
+import { RouterProvider } from '@tanstack/react-router'
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { createRouter } from './router'
+import './index.css'
 
-import "./index.css"
-import App from "./App.tsx"
-import { ThemeProvider } from "@/components/theme-provider.tsx"
+const router = createRouter()
 
-createRoot(document.getElementById("root")!).render(
+createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <ThemeProvider>
-      <App />
-    </ThemeProvider>
-  </StrictMode>
+    <RouterProvider router={router} />
+  </StrictMode>,
 )
